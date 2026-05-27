@@ -1,0 +1,654 @@
+/* =========================================================
+   CYBER HACKER UI — MODERN DETECT INTERFACE
+   MATRIX + GLASSMORPHISM + NEON EFFECT
+   ========================================================= */
+
+/* ================= ROOT VARIABLES ================= */
+
+:root{
+
+  --primary:#00ff9f;
+  --secondary:#00d9ff;
+  --accent:#7c3aed;
+
+  --danger:#ff3b3b;
+  --warning:#ffcc00;
+
+  --bg-main:#020617;
+  --bg-secondary:#07111f;
+
+  --text-main:#d1fae5;
+  --text-muted:#6ee7b7;
+
+  --glass:rgba(0,255,140,0.05);
+  --glass-border:rgba(0,255,140,0.12);
+
+  --input-bg:rgba(0,255,140,0.04);
+
+  --nav-bg:rgba(2,6,23,0.92);
+
+  --shadow:
+    0 0 12px rgba(0,255,140,0.15),
+    0 0 40px rgba(0,255,140,0.08);
+
+  --radius-lg:24px;
+  --radius-md:18px;
+  --radius-sm:12px;
+
+  --transition:0.1s ease;
+
+  --container-width:1400px;
+}
+
+/* ================= RESET ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+
+  font-family:'Share Tech Mono', monospace;
+
+  background:
+    radial-gradient(circle at top left,
+    rgba(0,255,140,0.12),
+    transparent 35%),
+
+    radial-gradient(circle at bottom right,
+    rgba(0,217,255,0.10),
+    transparent 35%),
+
+    #020617;
+
+  color:var(--text-main);
+
+  overflow-x:hidden;
+
+  position:relative;
+}
+
+/* ================= MATRIX GRID ================= */
+
+body::before{
+
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  background-image:
+    linear-gradient(rgba(0,255,140,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,140,0.05) 1px, transparent 1px);
+
+  background-size:40px 40px;
+
+  z-index:-2;
+
+  animation:gridMove 10s linear infinite;
+}
+
+@keyframes gridMove{
+
+  from{
+    transform:translateY(0);
+  }
+
+  to{
+    transform:translateY(40px);
+  }
+}
+
+/* ================= CYBER OVERLAY ================= */
+
+body::after{
+
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.015),
+      rgba(255,255,255,0.015) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+
+  pointer-events:none;
+
+  z-index:-1;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+
+  height:72px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 24px;
+
+  background:var(--nav-bg);
+
+  border-bottom:1px solid var(--glass-border);
+
+  backdrop-filter:blur(18px);
+
+  z-index:1000;
+
+  box-shadow:
+    0 0 20px rgba(0,255,140,0.08);
+}
+
+.navbar-brand{
+
+  font-size:24px;
+  font-weight:900;
+
+  color:var(--primary);
+
+  letter-spacing:2px;
+
+  text-shadow:
+    0 0 8px rgba(0,255,140,0.7);
+}
+
+.navbar-brand::before{
+  content:"[ SYSTEM ] ";
+  color:var(--secondary);
+}
+
+/* ================= USER PANEL ================= */
+
+.navbar-user{
+
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  padding:8px 14px;
+
+  background:var(--glass);
+
+  border:1px solid var(--glass-border);
+
+  border-radius:16px;
+
+  backdrop-filter:blur(16px);
+}
+
+.navbar-user-icon{
+
+  width:40px;
+  height:40px;
+
+  border-radius:50%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary)
+    );
+
+  color:#02120c;
+
+  font-weight:900;
+
+  box-shadow:
+    0 0 18px rgba(0,255,140,0.4);
+}
+
+/* ================= APP WRAPPER ================= */
+
+body.has-navbar{
+  padding-top:80px;
+}
+
+.app-wrapper{
+
+  width:100%;
+  max-width:var(--container-width);
+
+  margin:auto;
+
+  padding:24px;
+}
+
+/* ================= CYBER CONTAINERS ================= */
+
+.container,
+.admin-panel,
+.auth-card{
+
+  background:var(--glass);
+
+  border:1px solid var(--glass-border);
+
+  backdrop-filter:blur(18px);
+
+  border-radius:var(--radius-lg);
+
+  padding:28px;
+
+  box-shadow:var(--shadow);
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+.container::before,
+.admin-panel::before,
+.auth-card::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent,
+      rgba(0,255,140,0.05),
+      transparent
+    );
+
+  transform:translateX(-100%);
+
+  animation:scan 4s linear infinite;
+}
+
+@keyframes scan{
+
+  to{
+    transform:translateX(100%);
+  }
+}
+
+/* ================= HEADINGS ================= */
+
+h1,h2,h3{
+
+  color:var(--primary);
+
+  margin-bottom:18px;
+
+  text-transform:uppercase;
+
+  letter-spacing:2px;
+
+  text-shadow:
+    0 0 12px rgba(0,255,140,0.4);
+}
+
+h1{
+  font-size:36px;
+}
+
+h2{
+  font-size:28px;
+}
+
+h3{
+  font-size:22px;
+}
+
+p{
+  color:var(--text-muted);
+  line-height:1.8;
+}
+
+/* ================= INPUTS ================= */
+
+input,
+textarea{
+
+  width:100%;
+
+  padding:16px;
+
+  border-radius:16px;
+
+  border:1px solid rgb(37, 87, 65);
+
+  background:rgba(0,0,0,0.45);
+
+  color:var(--primary);
+
+  font-size:15px;
+
+  margin-bottom:16px;
+
+  font-family:'Share Tech Mono', monospace;
+
+  transition:0.3s ease;
+}
+
+input::placeholder,
+textarea::placeholder{
+  color:#000000;
+}
+
+input:focus,
+textarea:focus{
+
+  outline:none;
+
+  border-color:var(--primary);
+
+  box-shadow:
+    0 0 20px rgba(0,255,140,0.2);
+}
+
+/* ================= BUTTONS ================= */
+
+button{
+
+  border:none;
+
+  cursor:pointer;
+
+  padding:14px 24px;
+
+  border-radius:16px;
+
+  font-weight:800;
+
+  letter-spacing:1px;
+
+  transition:0.3s ease;
+
+  font-family:'Share Tech Mono', monospace;
+}
+
+button.primary{
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary)
+    );
+
+  color:#03110b;
+
+  box-shadow:
+    0 0 20px rgba(0,255,140,0.3);
+}
+
+button.primary:hover{
+
+  transform:translateY(-4px);
+
+  box-shadow:
+    0 0 30px rgba(0,255,140,0.45);
+}
+
+button.secondary{
+
+  background:transparent;
+
+  color:var(--primary);
+
+  border:1px solid rgba(0,255,140,0.2);
+}
+
+button.danger{
+
+  background:rgba(255,0,0,0.12);
+
+  color:var(--danger);
+
+  border:1px solid rgba(255,0,0,0.3);
+}
+
+/* ================= CHAT WINDOW ================= */
+
+.chat-window{
+
+  display:grid;
+
+  grid-template-columns:320px 1fr;
+
+  height:720px;
+
+  overflow:hidden;
+
+  border-radius:24px;
+
+  border:1px solid var(--glass-border);
+
+  background:rgba(0,0,0,0.35);
+
+  box-shadow:
+    0 0 25px rgba(0,255,140,0.08);
+}
+
+/* ================= SIDEBAR ================= */
+
+.user-list{
+
+  padding:20px;
+
+  border-right:1px solid rgba(0,255,140,0.1);
+
+  overflow-y:auto;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0,255,140,0.04),
+      transparent
+    );
+}
+
+/* ================= MESSAGE AREA ================= */
+
+.message-area{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:12px;
+
+  padding:20px;
+
+  overflow-y:auto;
+}
+
+/* ================= CHAT BUBBLES ================= */
+
+.bubble{
+
+  max-width:78%;
+
+  padding:14px 18px;
+
+  border-radius:18px;
+
+  line-height:1.7;
+
+  animation:fadeIn .3s ease;
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+.bubble::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  opacity:0.05;
+
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #6d8d81,
+      #232524 2px,
+      transparent 2px,
+      transparent 6px
+    );
+}
+
+.bubble.sent{
+
+  align-self:flex-end;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0,255,140,0.18),
+      rgba(0,217,255,0.18)
+    );
+
+  border:1px solid rgba(0,255,140,0.15);
+
+  color:#d1fae5;
+}
+
+.bubble.received{
+
+  align-self:flex-start;
+
+  background:rgba(255,255,255,0.04);
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  color:#d1fae5;
+}
+
+/* ================= DETECTED CODE TAG ================= */
+
+.encrypted-tag{
+
+  display:inline-block;
+
+  margin-top:8px;
+
+  padding:4px 8px;
+
+  border-radius:999px;
+
+  background:rgba(0,255,140,0.08);
+
+  border:1px solid rgba(0,255,140,0.15);
+
+  color:var(--primary);
+
+  font-size:11px;
+
+  letter-spacing:2px;
+
+  text-transform:uppercase;
+}
+
+/* ================= TABLE ================= */
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:16px;
+  border-bottom:1px solid rgb(8, 27, 18);
+}
+
+th{
+  color:var(--primary);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn{
+
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ================= SCROLLBAR ================= */
+
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+
+  background:
+    linear-gradient(
+      var(--primary),
+      var(--secondary)
+    );
+
+  border-radius:999px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+  .chat-window{
+    grid-template-columns:1fr;
+    height:calc(100vh - 120px);
+  }
+
+  .user-list{
+    display:none;
+  }
+
+  .bubble{
+    max-width:92%;
+  }
+
+  button{
+    width:100%;
+  }
+
+  h1{
+    font-size:28px;
+  }
+
+  h2{
+    font-size:24px;
+  }
+
+  h3{
+    font-size:20px;
+  }
+}   
